@@ -50,9 +50,6 @@ let package = Package(
            name: "NimbusMobileFuseKit",
            targets: ["NimbusMobileFuseKit"]),
         .library(
-           name: "NimbusMolocoKit",
-           targets: ["NimbusMolocoKit"]),
-        .library(
            name: "NimbusInMobiKit",
            targets: ["NimbusInMobiKit"]),
         .library(
@@ -71,8 +68,7 @@ let package = Package(
         .package(url: "https://github.com/googleads/swift-package-manager-google-mobile-ads.git", "12.0.0"..<"14.0.0"),
         .package(url: "https://github.com/Mintegral-official/MintegralAdSDK-Swift-Package", "7.6.7"..<"9.0.0"),
         .package(url: "https://github.com/mobilefuse/mobilefuse-ios-sdk-spm", from: "1.10.0"),
-        .package(url: "https://github.com/facebook/FBAudienceNetwork", from: "6.21.0"),
-        .package(url: "https://github.com/moloco/moloco-sdk-ios-spm", from: "4.4.1")
+        .package(url: "https://github.com/facebook/FBAudienceNetwork", from: "6.21.0")
     ],
     targets: [
         .framework(
@@ -124,9 +120,6 @@ let package = Package(
             name: "NimbusMobileFuseKit",
             dependencies: ["NimbusRenderTarget", "NimbusRequestTarget", .MobileFuse]),
         .target(
-            name: "NimbusMolocoKit",
-            dependencies: ["NimbusRenderTarget", "NimbusRequestTarget", .Moloco]),
-        .target(
             name: "NimbusInMobiKit",
             dependencies: ["NimbusRenderTarget", "NimbusRequestTarget", "InMobiSDK"]),
         .target(
@@ -174,7 +167,6 @@ extension Target.Dependency {
     )
     static let MobileFuse = product(name: "MobileFuseSDK", package: "mobilefuse-ios-sdk-spm")
     static let Facebook = product(name: "FBAudienceNetwork", package: "FBAudienceNetwork")
-    static let Moloco = product(name: "MolocoSDK", package: "moloco-sdk-ios-spm")
 }
 
 package.targets += [
