@@ -109,7 +109,15 @@ let package = Package(
             dependencies: ["NimbusTarget", .GoogleMobileAds]),
         .target(
             name: "NimbusRequestAPSKit",
-            dependencies: ["NimbusRequestTarget"]),
+            dependencies: ["NimbusRequestTarget"],
+            // System frameworks APS 5.7.0 needs (mirrors amzn/swift-package-manager-amazon-aps).
+            linkerSettings: [
+                .linkedFramework("SystemConfiguration"),
+                .linkedFramework("CoreTelephony"),
+                .linkedFramework("MediaPlayer"),
+                .linkedFramework("StoreKit"),
+                .linkedFramework("QuartzCore")
+            ]),
         .target(
             name: "NimbusUnityKit",
             dependencies: ["NimbusRenderTarget", "NimbusRequestTarget"]),
@@ -131,8 +139,10 @@ let package = Package(
             checksum: "0948cf0e1d68d53904d7f8c96703457496adc1b0d8f10782d59409b0f7a6e974"),
         .binaryTarget(
              name: "DTBiOSSDK",
-             url: "https://d14jk8f50gmy3e.cloudfront.net/iOS_APS_SDK/APS_iOS_SDK-5.3.3.zip",
-             checksum: "8e63092764121356b6e3e56d6f1f4b108ba602fb20b93373a5129d3902f77742"),
+             // Same artifact as Amazon's official SPM package (amzn/swift-package-manager-amazon-aps 5.7.0).
+             // APS 5.6.3+ is needed for external user IDs (APSExternalUserId / APS.setExternalUserIds).
+             url: "https://d14jk8f50gmy3e.cloudfront.net/iOS_APS_SDK_SPM/APS_iOS_SDK-5.7.0.zip",
+             checksum: "4e7d26ed0e5942d0879fb0604eba850b9da2394844a4ed307b411acaec200c21"),
         .binaryTarget(
             name: "UnityAds",
             url: "https://github.com/Unity-Technologies/unity-ads-ios/releases/download/4.15.1/UnityAds.zip",
